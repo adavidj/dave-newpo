@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Jonathan AIDASSO | Web Developer & Software Engineer</title>
+    <meta name="description" content="Web Developer and Software Engineer crafting modern, scalable digital experiences">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-logo">
+                <svg class="preloader-svg" viewBox="0 0 100 100">
+                    <circle class="preloader-circle" cx="50" cy="50" r="45"/>
+                </svg>
+                <span class="preloader-initials">DJ</span>
+            </div>
+            <div class="preloader-text">
+                <span class="preloader-loading">Initializing</span>
+                <span class="preloader-dots">
+                    <span>.</span><span>.</span><span>.</span>
+                </span>
+            </div>
+            <div class="preloader-bar">
+                <div class="preloader-progress"></div>
+            </div>
+            <span class="preloader-percent">0%</span>
+        </div>
+        <div class="preloader-overlay"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-ring"></div>
+        <div class="cursor-trail"></div>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Noise & Grain -->
+    <div class="noise-overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- Navigation -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <a href="#hero" class="nav-logo" data-magnetic>
+                <div class="logo-wrapper">
+                    <span class="logo-text">David</span>
+                    <span class="logo-accent">.</span>
+                </div>
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#about" class="nav-link" data-magnetic>
+                        <span class="nav-number">01</span>
+                        <span class="nav-text">About</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#skills" class="nav-link" data-magnetic>
+                        <span class="nav-number">02</span>
+                        <span class="nav-text">Skills</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#projects" class="nav-link" data-magnetic>
+                        <span class="nav-number">03</span>
+                        <span class="nav-text">Projects</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#vision" class="nav-link" data-magnetic>
+                        <span class="nav-number">04</span>
+                        <span class="nav-text">Vision</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link" data-magnetic>
+                        <span class="nav-number">05</span>
+                        <span class="nav-text">Contact</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" data-magnetic>
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <a href="#contact" class="btn btn-nav" data-magnetic>
+                    <span>Let's Talk</span>
+                    <div class="btn-glow"></div>
+                </a>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+                    <span class="toggle-line"></span>
+                    <span class="toggle-line"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-bg"></div>
+        <div class="mobile-menu-content">
+            <ul class="mobile-menu-list">
+                <li><a href="#about" class="mobile-link"><span class="link-num">01</span>About</a></li>
+                <li><a href="#skills" class="mobile-link"><span class="link-num">02</span>Skills</a></li>
+                <li><a href="#projects" class="mobile-link"><span class="link-num">03</span>Projects</a></li>
+                <li><a href="#vision" class="mobile-link"><span class="link-num">04</span>Vision</a></li>
+                <li><a href="#contact" class="mobile-link"><span class="link-num">05</span>Contact</a></li>
+            </ul>
+            <div class="mobile-menu-footer">
+                <div class="mobile-social">
+                    <a href="https://github.com/adavidj" target="_blank" class="social-link">GitHub</a>
+                    <a href="https://linkedin.com/in/adavidj" target="_blank" class="social-link">LinkedIn</a>
+                </div>
+                <p class="mobile-email">davidjonathan.dev@gmail.com</p>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-bg">
+                <div class="hero-gradient-1"></div>
+                <div class="hero-gradient-2"></div>
+                <div class="hero-gradient-3"></div>
+                <div class="hero-mesh"></div>
+                <div class="hero-grid"></div>
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-top">
+                    <div class="hero-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Available for freelance</span>
+                    </div>
+                    <div class="hero-location">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span>Benin, West Africa</span>
+                    </div>
+                </div>
+
+                <div class="hero-main">
+                    <h1 class="hero-title">
+                        <span class="title-line">
+                            <span class="title-word" data-text="David">David</span>
+                            <span class="title-word" data-text="Jonathan">Jonathan</span>
+                        </span>
+                        <span class="title-line title-line-2">
+                            <span class="title-word gradient-text" data-text="AIDASSO">AIDASSO</span>
+                        </span>
+                    </h1>
+
+                    <div class="hero-role">
+                        <div class="role-wrapper">
+                            <span class="role-text">Web Developer</span>
+                            <span class="role-divider"></span>
+                            <span class="role-text">Software Engineer in Progress</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-tagline">
+                        <p class="tagline-main">I design and build modern, scalable and high-performance digital experiences.</p>
+                        <p class="tagline-sub">From frontend interfaces to backend systems.</p>
+                    </div>
+
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary" data-magnetic>
+                            <span class="btn-content">
+                                <span class="btn-text">Explore My Work</span>
+                                <span class="btn-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                    </svg>
+                                </span>
+                            </span>
+                            <div class="btn-bg"></div>
+                            <div class="btn-glow"></div>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary" data-magnetic>
+                            <span class="btn-content">
+                                <span class="btn-text">Get in Touch</span>
+                            </span>
+                            <div class="btn-border"></div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-bottom">
+                    <div class="hero-scroll" data-magnetic>
+                        <div class="scroll-indicator">
+                            <div class="scroll-line">
+                                <div class="scroll-dot"></div>
+                            </div>
+                        </div>
+                        <span class="scroll-text">Scroll to explore</span>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-value" data-count="15">0</span>
+                            <span class="stat-label">Projects Completed</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" data-count="2">0</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" data-count="10">0</span>
+                            <span class="stat-label">Happy Clients</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Elements -->
+            <div class="hero-floats">
+                <div class="float-element float-1">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </div>
+                <div class="float-element float-2">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38a2.167 2.167 0 0 0-1.092-.278z"/></svg>
+                </div>
+                <div class="float-element float-3">&lt;/&gt;</div>
+                <div class="float-element float-4">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65z"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about section" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">
+                        <span class="label-line"></span>
+                        <span class="label-text">About Me</span>
+                    </div>
+                    <h2 class="section-title split-text">
+                        Passionate Developer<br>
+                        <span class="gradient-text">Building the Future</span>
+                    </h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-visual">
+                        <div class="visual-container">
+                            <div class="visual-frame">
+                                <div class="frame-corner frame-tl"></div>
+                                <div class="frame-corner frame-tr"></div>
+                                <div class="frame-corner frame-bl"></div>
+                                <div class="frame-corner frame-br"></div>
+                            </div>
+                            <div class="visual-image">
+                                <div class="image-placeholder">
+                                    <div class="placeholder-grid"></div>
+                                    <span class="placeholder-initials">DJ</span>
+                                </div>
+                                <div class="image-overlay"></div>
+                            </div>
+                            <div class="visual-decoration">
+                                <div class="decoration-ring"></div>
+                                <div class="decoration-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="about-badges">
+                            <div class="badge badge-1">
+                                <span class="badge-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                </span>
+                                <span class="badge-text">L2 CS Student</span>
+                            </div>
+                            <div class="badge badge-2">
+                                <span class="badge-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                </span>
+                                <span class="badge-text">GT-TIC</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-content">
+                        <div class="about-text">
+                            <p class="text-highlight">
+                                A passionate and ambitious L2 computer science student and freelance developer based in Benin.
+                            </p>
+                            <p class="text-body">
+                                Skilled in both frontend and backend technologies, with a strong interest in building scalable systems and impactful digital products. I combine academic knowledge with real-world project experience to deliver professional solutions.
+                            </p>
+                            <p class="text-body">
+                                Currently pursuing my degree in Computer Science (GT-TIC) while working on freelance projects that challenge me to grow and innovate. My goal is to become a complete software engineer capable of architecting complex systems from the ground up.
+                            </p>
+                        </div>
+
+                        <div class="about-highlights">
+                            <div class="highlight">
+                                <div class="highlight-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                </div>
+                                <div class="highlight-content">
+                                    <h4>Full-Stack Capabilities</h4>
+                                    <p>Frontend to backend, I build complete solutions</p>
+                                </div>
+                            </div>
+                            <div class="highlight">
+                                <div class="highlight-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                                </div>
+                                <div class="highlight-content">
+                                    <h4>Performance Focused</h4>
+                                    <p>Optimized code for maximum efficiency</p>
+                                </div>
+                            </div>
+                            <div class="highlight">
+                                <div class="highlight-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                </div>
+                                <div class="highlight-content">
+                                    <h4>Continuous Learning</h4>
+                                    <p>Always exploring new technologies</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="#contact" class="btn btn-outline" data-magnetic>
+                            <span class="btn-content">
+                                <span class="btn-text">Let's Work Together</span>
+                                <span class="btn-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                                    </svg>
+                                </span>
+                            </span>
+                            <div class="btn-border"></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills section" id="skills">
+            <div class="skills-bg">
+                <div class="skills-gradient"></div>
+            </div>
+
+            <div class="container">
+                <div class="section-header section-header-center">
+                    <div class="section-label">
+                        <span class="label-line"></span>
+                        <span class="label-text">Tech Stack</span>
+                        <span class="label-line"></span>
+                    </div>
+                    <h2 class="section-title split-text">
+                        Technologies I<br>
+                        <span class="gradient-text">Work With</span>
+                    </h2>
+                    <p class="section-subtitle">Building powerful applications with modern tools and frameworks</p>
+                </div>
+
+                <div class="skills-wrapper">
+                    <!-- Frontend -->
+                    <div class="skill-category" data-category="frontend">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                            </div>
+                            <h3 class="category-title">Frontend</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <div class="skill-tag" data-skill="html">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg></span>
+                                <span class="tag-name">HTML5</span>
+                            </div>
+                            <div class="skill-tag" data-skill="css">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.413z"/></svg></span>
+                                <span class="tag-name">CSS3</span>
+                            </div>
+                            <div class="skill-tag" data-skill="javascript">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg></span>
+                                <span class="tag-name">JavaScript</span>
+                            </div>
+                            <div class="skill-tag" data-skill="react">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38a2.167 2.167 0 0 0-1.092-.278z"/></svg></span>
+                                <span class="tag-name">React</span>
+                            </div>
+                            <div class="skill-tag" data-skill="vue">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24,1.61H14.06L12,5.16,9.94,1.61H0L12,22.39ZM12,14.08,5.16,2.23H9.59L12,6.41l2.41-4.18h4.43Z"/></svg></span>
+                                <span class="tag-name">Vue.js</span>
+                            </div>
+                            <div class="skill-tag" data-skill="angular">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.931 12.645h4.138l-2.07-4.908m0-7.737L.68 3.982l1.726 14.771L12 24l9.596-5.242L23.32 3.984 11.999.001zm7.064 18.31h-2.638l-1.422-3.503H8.996l-1.422 3.504h-2.64L12 2.65z"/></svg></span>
+                                <span class="tag-name">Angular</span>
+                            </div>
+                            <div class="skill-tag" data-skill="tailwind">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/></svg></span>
+                                <span class="tag-name">Tailwind</span>
+                            </div>
+                            <div class="skill-tag" data-skill="react-native">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38a2.167 2.167 0 0 0-1.092-.278z"/></svg></span>
+                                <span class="tag-name">React Native</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Backend -->
+                    <div class="skill-category" data-category="backend">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            </div>
+                            <h3 class="category-title">Backend</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <div class="skill-tag" data-skill="php">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.01 10.207h-.944l-.515 2.648h.838c.556 0 .97-.105 1.242-.314.272-.21.455-.559.55-1.049.092-.47.05-.802-.124-.995-.175-.193-.523-.29-1.047-.29zM12 5.688C5.373 5.688 0 8.514 0 12s5.373 6.313 12 6.313S24 15.486 24 12c0-3.486-5.373-6.312-12-6.312zm-3.26 7.451c-.261.25-.575.438-.917.551-.336.108-.765.164-1.285.164H5.357l-.327 1.681H3.652l1.23-6.326h2.65c.797 0 1.378.209 1.744.628.366.418.476 1.002.33 1.752a2.836 2.836 0 0 1-.866 1.55z"/></svg></span>
+                                <span class="tag-name">PHP</span>
+                            </div>
+                            <div class="skill-tag" data-skill="mysql">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153z"/></svg></span>
+                                <span class="tag-name">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Programming -->
+                    <div class="skill-category" data-category="programming">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <h3 class="category-title">Programming</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <div class="skill-tag" data-skill="java">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.851 18.56s-.917.534.653.714c1.902.218 2.874.187 4.969-.211 0 0 .552.346 1.321.646-4.699 2.013-10.633-.118-6.943-1.149M8.276 15.933s-1.028.761.542.924c2.032.209 3.636.227 6.413-.308 0 0 .384.389.987.602-5.679 1.661-12.007.13-7.942-1.218"/></svg></span>
+                                <span class="tag-name">Java</span>
+                            </div>
+                            <div class="skill-tag" data-skill="c">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l3.184.927s.36 4.5901-6.5765 4.5901C6.1867 20.3962 3 16.2632 3 12.0502c0-4.2141 3.14-8.4571 10.0202-8.4571 6.8591 0 6.7551 6.207 6.7551 6.207z"/></svg></span>
+                                <span class="tag-name">C</span>
+                            </div>
+                            <div class="skill-tag" data-skill="cpp">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91z"/></svg></span>
+                                <span class="tag-name">C++</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tools -->
+                    <div class="skill-category" data-category="tools">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                            </div>
+                            <h3 class="category-title">Tools</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <div class="skill-tag" data-skill="git">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></svg></span>
+                                <span class="tag-name">Git</span>
+                            </div>
+                            <div class="skill-tag" data-skill="github">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></span>
+                                <span class="tag-name">GitHub</span>
+                            </div>
+                            <div class="skill-tag" data-skill="linux">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 0 0-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 0 0-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139z"/></svg></span>
+                                <span class="tag-name">Linux</span>
+                            </div>
+                            <div class="skill-tag" data-skill="vscode">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352z"/></svg></span>
+                                <span class="tag-name">VS Code</span>
+                            </div>
+                            <div class="skill-tag" data-skill="webstorm">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H3zm0 2h18v12H3V6z"/><path d="M8 9h8v1H8zm0 3h8v1H8zm0 3h5v1H8z"/></svg></span>
+                                <span class="tag-name">WebStorm</span>
+                            </div>
+                            <div class="skill-tag" data-skill="eclipse">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5z"/></svg></span>
+                                <span class="tag-name">Eclipse</span>
+                            </div>
+                            <div class="skill-tag" data-skill="msvc">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.56h7.73v7.73H0V3.56zm8.27 0H16v7.73H8.27V3.56zm8.54 0h7.73v7.73h-7.73V3.56zM0 12.27h7.73V20H0v-7.73zm8.27 0H16V20H8.27v-7.73zm8.54 0h7.73V20h-7.73v-7.73z"/></svg></span>
+                                <span class="tag-name">Visual Studio</span>
+                            </div>
+                            <div class="skill-tag" data-skill="codeblocks">
+                                <span class="tag-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5zm3 3h8v2H8V8zm0 4h8v2H8v-2zm0 4h6v2H8v-2z"/></svg></span>
+                                <span class="tag-name">Code Blocks</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects section" id="projects">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">
+                        <span class="label-line"></span>
+                        <span class="label-text">My Work</span>
+                    </div>
+                    <h2 class="section-title split-text">
+                        Featured<br>
+                        <span class="gradient-text">Projects</span>
+                    </h2>
+                    <p class="section-subtitle">Real-world applications built with modern technologies</p>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1: Smart Finance Tracker -->
+                    <article class="project-card project-featured" data-project="1">
+                        <div class="project-visual">
+                            <div class="project-image">
+                                <div class="image-bg">
+                                    <div class="bg-pattern pattern-finance"></div>
+                                    <div class="bg-gradient"></div>
+                                </div>
+                                <div class="image-content">
+                                    <div class="browser-mockup">
+                                        <div class="browser-header">
+                                            <div class="browser-dots">
+                                                <span></span><span></span><span></span>
+                                            </div>
+                                            <div class="browser-url">smartfinance.app</div>
+                                        </div>
+                                        <div class="browser-body">
+                                            <div class="mockup-chart">
+                                                <div class="chart-bars">
+                                                    <div class="bar" style="--h: 60%"></div>
+                                                    <div class="bar" style="--h: 80%"></div>
+                                                    <div class="bar" style="--h: 45%"></div>
+                                                    <div class="bar" style="--h: 90%"></div>
+                                                    <div class="bar" style="--h: 70%"></div>
+                                                    <div class="bar" style="--h: 55%"></div>
+                                                </div>
+                                            </div>
+                                            <div class="mockup-stats">
+                                                <div class="stat-card"><span>$12,450</span><small>Total Savings</small></div>
+                                                <div class="stat-card"><span>-23%</span><small>Expenses</small></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link" data-magnetic>
+                                    <span>View Project</span>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <span class="project-category">Web Application</span>
+                                <span class="project-year">2024</span>
+                            </div>
+                            <h3 class="project-title">Smart Finance Tracker</h3>
+                            <p class="project-description">A comprehensive web application that allows users to track expenses, visualize spending patterns with interactive charts, and manage budgets effectively. Features real-time data synchronization and smart insights.</p>
+                            <div class="project-tech">
+                                <span class="tech-badge">React</span>
+                                <span class="tech-badge">Chart.js</span>
+                                <span class="tech-badge">PHP</span>
+                                <span class="tech-badge">MySQL</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: TaskFlow -->
+                    <article class="project-card" data-project="2">
+                        <div class="project-visual">
+                            <div class="project-image">
+                                <div class="image-bg">
+                                    <div class="bg-pattern pattern-tasks"></div>
+                                    <div class="bg-gradient"></div>
+                                </div>
+                                <div class="image-content">
+                                    <div class="taskflow-mockup">
+                                        <div class="task-columns">
+                                            <div class="task-column">
+                                                <div class="column-header">To Do</div>
+                                                <div class="task-item priority-high">Design System</div>
+                                                <div class="task-item priority-medium">API Integration</div>
+                                            </div>
+                                            <div class="task-column">
+                                                <div class="column-header">In Progress</div>
+                                                <div class="task-item priority-high">Dashboard UI</div>
+                                            </div>
+                                            <div class="task-column">
+                                                <div class="column-header">Done</div>
+                                                <div class="task-item completed">Authentication</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link" data-magnetic>
+                                    <span>View Project</span>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <span class="project-category">Productivity</span>
+                                <span class="project-year">2024</span>
+                            </div>
+                            <h3 class="project-title">TaskFlow</h3>
+                            <p class="project-description">A powerful task management system featuring drag-and-drop functionality, priority levels, deadline tracking, and team collaboration tools.</p>
+                            <div class="project-tech">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">LocalStorage</span>
+                                <span class="tech-badge">CSS Animations</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Student Management System -->
+                    <article class="project-card" data-project="3">
+                        <div class="project-visual">
+                            <div class="project-image">
+                                <div class="image-bg">
+                                    <div class="bg-pattern pattern-students"></div>
+                                    <div class="bg-gradient"></div>
+                                </div>
+                                <div class="image-content">
+                                    <div class="table-mockup">
+                                        <div class="table-header">
+                                            <span>Name</span>
+                                            <span>Course</span>
+                                            <span>Grade</span>
+                                        </div>
+                                        <div class="table-row"><span>John Doe</span><span>CS101</span><span class="grade-a">A</span></div>
+                                        <div class="table-row"><span>Jane Smith</span><span>MATH201</span><span class="grade-b">B+</span></div>
+                                        <div class="table-row"><span>Alex Chen</span><span>PHY102</span><span class="grade-a">A-</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link" data-magnetic>
+                                    <span>View Project</span>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <span class="project-category">Education Platform</span>
+                                <span class="project-year">2023</span>
+                            </div>
+                            <h3 class="project-title">Student Management System</h3>
+                            <p class="project-description">A full CRUD web platform to manage students, courses, and grades with admin dashboard, analytics, and export features.</p>
+                            <div class="project-tech">
+                                <span class="tech-badge">PHP</span>
+                                <span class="tech-badge">MySQL</span>
+                                <span class="tech-badge">Tailwind CSS</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Algorithm Visualizer -->
+                    <article class="project-card" data-project="4">
+                        <div class="project-visual">
+                            <div class="project-image">
+                                <div class="image-bg">
+                                    <div class="bg-pattern pattern-algo"></div>
+                                    <div class="bg-gradient"></div>
+                                </div>
+                                <div class="image-content">
+                                    <div class="algo-mockup">
+                                        <div class="algo-bars">
+                                            <div class="algo-bar" style="--h: 30%"></div>
+                                            <div class="algo-bar comparing" style="--h: 70%"></div>
+                                            <div class="algo-bar" style="--h: 50%"></div>
+                                            <div class="algo-bar comparing" style="--h: 90%"></div>
+                                            <div class="algo-bar" style="--h: 40%"></div>
+                                            <div class="algo-bar sorted" style="--h: 20%"></div>
+                                            <div class="algo-bar sorted" style="--h: 60%"></div>
+                                            <div class="algo-bar" style="--h: 80%"></div>
+                                        </div>
+                                        <div class="algo-controls">
+                                            <span class="algo-btn">Bubble</span>
+                                            <span class="algo-btn active">Quick</span>
+                                            <span class="algo-btn">Merge</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link" data-magnetic>
+                                    <span>View Project</span>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <span class="project-category">Educational Tool</span>
+                                <span class="project-year">2024</span>
+                            </div>
+                            <h3 class="project-title">Algorithm Visualizer</h3>
+                            <p class="project-description">An interactive visual tool to demonstrate sorting and searching algorithms with step-by-step animations and complexity analysis.</p>
+                            <div class="project-tech">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">Canvas API</span>
+                                <span class="tech-badge">CSS3</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: Premium Portfolio -->
+                    <article class="project-card project-featured" data-project="5">
+                        <div class="project-visual">
+                            <div class="project-image">
+                                <div class="image-bg">
+                                    <div class="bg-pattern pattern-portfolio"></div>
+                                    <div class="bg-gradient"></div>
+                                </div>
+                                <div class="image-content">
+                                    <div class="portfolio-mockup">
+                                        <div class="portfolio-hero">
+                                            <div class="hero-text-mock">
+                                                <div class="text-line large"></div>
+                                                <div class="text-line medium"></div>
+                                            </div>
+                                            <div class="hero-visual-mock">
+                                                <div class="visual-circle"></div>
+                                                <div class="visual-particles">
+                                                    <span></span><span></span><span></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link" data-magnetic>
+                                    <span>View Project</span>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <span class="project-category">Personal Branding</span>
+                                <span class="project-year">2024</span>
+                            </div>
+                            <h3 class="project-title">Premium Portfolio Website</h3>
+                            <p class="project-description">A high-end animated personal portfolio designed with cutting-edge UI/UX principles, featuring GSAP animations, particle effects, and modern aesthetics. The very site you're viewing now.</p>
+                            <div class="project-tech">
+                                <span class="tech-badge">HTML5</span>
+                                <span class="tech-badge">CSS3</span>
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">GSAP</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="projects-cta">
+                    <a href="https://github.com/adavidj" target="_blank" class="btn btn-outline" data-magnetic>
+                        <span class="btn-content">
+                            <span class="btn-text">View All on GitHub</span>
+                            <span class="btn-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                </svg>
+                            </span>
+                        </span>
+                        <div class="btn-border"></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision Section -->
+        <section class="vision section" id="vision">
+            <div class="vision-bg">
+                <div class="vision-gradient"></div>
+                <div class="vision-grid"></div>
+                <div class="vision-particles"></div>
+            </div>
+
+            <div class="container">
+                <div class="vision-content">
+                    <div class="vision-label">
+                        <span class="label-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                        </span>
+                        <span class="label-text">My Vision</span>
+                    </div>
+
+                    <h2 class="vision-title split-text">
+                        Building the<br>
+                        <span class="gradient-text">Future</span>
+                    </h2>
+
+                    <div class="vision-text">
+                        <p class="text-quote">"I am not just learning technologies. I am building the skills to create powerful, scalable systems that solve real-world problems."</p>
+                        <p class="text-body">Every line of code I write is a step toward becoming a complete software engineer. I believe in continuous learning, clean architecture, and building solutions that make a difference.</p>
+                    </div>
+
+                    <div class="vision-values">
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            </div>
+                            <h4>Scalability</h4>
+                            <p>Building systems that grow</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                            </div>
+                            <h4>Performance</h4>
+                            <p>Optimized for speed</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            </div>
+                            <h4>Security</h4>
+                            <p>Protected by design</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            </div>
+                            <h4>Innovation</h4>
+                            <p>Pushing boundaries</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact section" id="contact">
+            <div class="container">
+                <div class="section-header section-header-center">
+                    <div class="section-label">
+                        <span class="label-line"></span>
+                        <span class="label-text">Contact</span>
+                        <span class="label-line"></span>
+                    </div>
+                    <h2 class="section-title split-text">
+                        Let's Work<br>
+                        <span class="gradient-text">Together</span>
+                    </h2>
+                    <p class="section-subtitle">Have a project in mind? Let's create something amazing.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div class="card-content">
+                                <h4>Email</h4>
+                                <a href="mailto:davidjonathan.dev@gmail.com">davidjonathan.dev@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            </div>
+                            <div class="card-content">
+                                <h4>GitHub</h4>
+                                <a href="https://github.com/adavidj" target="_blank">github.com/adavidj</a>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                            </div>
+                            <div class="card-content">
+                                <h4>LinkedIn</h4>
+                                <a href="https://linkedin.com/in/adavidj" target="_blank">linkedin.com/in/adavidj</a>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div class="card-content">
+                                <h4>Location</h4>
+                                <span>Benin, West Africa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-wrapper">
+                        <form class="contact-form" id="contact-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Your Name</label>
+                                    <input type="text" id="name" name="name" class="form-input" placeholder="John Doe" required>
+                                    <div class="input-focus"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Your Email</label>
+                                    <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required>
+                                    <div class="input-focus"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" id="subject" name="subject" class="form-input" placeholder="Project Discussion">
+                                <div class="input-focus"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea id="message" name="message" class="form-input form-textarea" placeholder="Tell me about your project..." rows="5" required></textarea>
+                                <div class="input-focus"></div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-submit" data-magnetic>
+                                <span class="btn-content">
+                                    <span class="btn-text">Send Message</span>
+                                    <span class="btn-icon">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="22" y1="2" x2="11" y2="13"/>
+                                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                        </svg>
+                                    </span>
+                                </span>
+                                <span class="btn-loading">
+                                    <svg class="spinner" viewBox="0 0 50 50">
+                                        <circle cx="25" cy="25" r="20" fill="none" stroke="currentColor" stroke-width="4"></circle>
+                                    </svg>
+                                </span>
+                                <div class="btn-bg"></div>
+                                <div class="btn-glow"></div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-glow"></div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#hero" class="footer-logo">
+                        <span class="logo-text">David Jonathan</span>
+                        <span class="logo-accent">.</span>
+                    </a>
+                    <p class="footer-tagline">Web Developer & Software Engineer in Progress</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-nav">
+                        <h4>Navigation</h4>
+                        <a href="#about">About</a>
+                        <a href="#skills">Skills</a>
+                        <a href="#projects">Projects</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                    <div class="footer-social">
+                        <h4>Connect</h4>
+                        <a href="https://github.com/adavidj" target="_blank">GitHub</a>
+                        <a href="https://linkedin.com/in/adavidj" target="_blank">LinkedIn</a>
+                        <a href="mailto:davidjonathan.dev@gmail.com">Email</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">
+                    <span class="copy-symbol">&copy;</span>
+                    <span class="copy-year">2024</span>
+                    <span class="copy-name">David Jonathan AIDASSO</span>
+                    <span class="copy-divider">|</span>
+                    <span class="copy-text">All rights reserved</span>
+                </p>
+                <div class="footer-status">
+                    <span class="status-dot"></span>
+                    <span>Available for freelance</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-decoration">
+            <div class="decoration-line"></div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
